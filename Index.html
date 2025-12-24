@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas 🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #0b1d3a, #1a3d7c);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+.container {
+  position: relative;
+  top: 20%;
+  padding: 20px;
+}
+h1 {
+  font-size: 3em;
+  text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d, 0 0 30px #ff4d6d;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 5px #ff4d6d, 0 0 10px #ff4d6d; }
+  to { text-shadow: 0 0 15px #ff4d6d, 0 0 25px #ff1f4b; }
+}
+p {
+  font-size: 1.3em;
+  line-height: 1.6;
+}
+.signature {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #ffd1dc;
+}
+.snowflake, .star {
+  position: fixed;
+  top: -10px;
+  user-select: none;
+  animation: fall linear infinite;
+}
+.snowflake {
+  color: #ff4d6d;
+  font-size: 1em;
+}
+.star {
+  color: #fffacd;
+  font-size: 2px;
+  opacity: 0.8;
+}
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+button {
+  margin-top: 25px;
+  padding: 12px 20px;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 10px #ff4d6d;
+}
+button:hover {
+  background: #ff1f4b;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎄 Merry Christmas 🎁</h1>
+  <p>
+    May this beautiful season fill your heart with love,<br>
+    your days with joy, and your life with endless smiles.<br>
+    You are truly special 🤍
+  </p>
+  <div class="signature">— Sammy Hearts ❤️</div>
+  <button onclick="sendLove()">💌 Send Your Love Back</button>
+</div>
+
+<audio id="music" autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_6e6b6c59d4.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Heart-shaped snow
+for (let i = 0; i < 40; i++) {
+  let heart = document.createElement("div");
+  heart.className = "snowflake";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  heart.style.opacity = Math.random();
+  document.body.appendChild(heart);
+}
+
+// Twinkling stars
+for (let i = 0; i < 60; i++) {
+  let star = document.createElement("div");
+  star.className = "star";
+  star.innerHTML = "✦";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 50 + "vh";
+  star.style.fontSize = (1 + Math.random() * 3) + "px";
+  star.style.opacity = Math.random();
+  star.style.animationDuration = (4 + Math.random() * 6) + "s";
+  document.body.appendChild(star);
+}
+
+// Love popup function
+function sendLove() {
+  const popup = document.createElement("div");
+  popup.innerHTML = "💖 Love Sent Back! 💖";
+  popup.style.position = "fixed";
+  popup.style.top = "50%";
+  popup.style.left = "50%";
+  popup.style.transform = "translate(-50%, -50%)";
+  popup.style.background = "#ff4d6d";
+  popup.style.color = "white";
+  popup.style.padding = "20px 40px";
+  popup.style.fontSize = "1.5em";
+  popup.style.borderRadius = "20px";
+  popup.style.boxShadow = "0 0 20px #ff1f4b";
+  popup.style.zIndex = 1000;
+  document.body.appendChild(popup);
+  
+  setTimeout(() => {
+    popup.remove();
+  }, 2000); // popup disappears after 2 seconds
+}
+</script>
+
+</body>
+</html>
